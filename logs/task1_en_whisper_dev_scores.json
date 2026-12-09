@@ -1,0 +1,32 @@
+{
+  "result": [
+    {
+      "en": {
+        "BERTScore-F1": 0.817706,
+        "BERTScore-P": 0.83938,
+        "BERTScore-R": 0.80051,
+        "BLEU": 21.2335,
+        "ROUGE-L": 0.408422,
+        "Coverage": 1.0
+      }
+    }
+  ],
+  "submission_result": {
+    "BERTScore-F1": 0.817706,
+    "BERTScore-P": 0.83938,
+    "BERTScore-R": 0.80051,
+    "BLEU": 21.2335,
+    "ROUGE-L": 0.408422,
+    "Coverage": 1.0
+  },
+  "submission_metadata": {
+    "phase": "dev",
+    "language": "en",
+    "n_items": 1000,
+    "n_empty": 0,
+    "duration_s": 12.5,
+    "f1_per_country": {
+      "?": 0.8177
+    }
+  }
+}

@@ -1,9 +1,10 @@
 import gc
+import json
 import os
 import time
-import json
 import torch
 from PIL import Image
+from peft import PeftModel
 from transformers import AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig
 
 DEFAULT_VISION_LANGUAGE_MODEL_ID = "Qwen/Qwen3-VL-8B-Instruct"
@@ -42,7 +43,8 @@ def load_completed_prediction_ids(output_jsonl_path: str) -> set[str]:
 def load_vision_language_model(
     model_id: str,
     use_4bit_quantization: bool = False,
-) -> tuple[AutoModelForImageTextToText, AutoProcessor]:
+    lora_adapter_directory: str | None = None,
+) -> tuple[AutoModelForImageTextToText | PeftModel, AutoProcessor]:
     compute_dtype = (
         torch.bfloat16
         if (torch.cuda.is_available() and torch.cuda.is_bf16_supported())
@@ -59,7 +61,8 @@ def load_vision_language_model(
         )
 
     print(
-        f"[VLM] Loading {model_id} | dtype={compute_dtype} | 4bit={use_4bit_quantization}..."
+        f"[VLM] Loading {model_id} | dtype={compute_dtype} | "
+        f"4bit={use_4bit_quantization} | lora_adapter={lora_adapter_directory}..."
     )
     multimodal_processor = AutoProcessor.from_pretrained(model_id)
     vision_language_model = AutoModelForImageTextToText.from_pretrained(
@@ -68,12 +71,17 @@ def load_vision_language_model(
         device_map="auto",
         quantization_config=quantization_config,
     )
+    if lora_adapter_directory is not None:
+        vision_language_model = PeftModel.from_pretrained(
+            vision_language_model,
+            lora_adapter_directory,
+        )
     vision_language_model.eval()
     return vision_language_model, multimodal_processor
 
 
 def release_vision_language_model(
-    vision_language_model: AutoModelForImageTextToText,
+    vision_language_model: AutoModelForImageTextToText | PeftModel,
     multimodal_processor: AutoProcessor,
 ) -> None:
     del vision_language_model
@@ -90,6 +98,7 @@ def run_resumable_vlm_inference(
     prompt_key: tuple[str, str],
     model_id: str = DEFAULT_VISION_LANGUAGE_MODEL_ID,
     use_4bit_quantization: bool = False,
+    lora_adapter_directory: str | None = None,
     max_new_tokens: int = 64,
     verbose_sample_limit: int = 5,
 ) -> None:
@@ -108,6 +117,7 @@ def run_resumable_vlm_inference(
     vision_language_model, multimodal_processor = load_vision_language_model(
         model_id=model_id,
         use_4bit_quantization=use_4bit_quantization,
+        lora_adapter_directory=lora_adapter_directory,
     )
 
     start_timestamp = time.time()

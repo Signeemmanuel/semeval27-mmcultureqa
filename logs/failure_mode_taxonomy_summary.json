@@ -1,0 +1,30 @@
+{
+  "asr_metrics": [
+    {
+      "track": "English (Whisper-large-v3)",
+      "wer_percent": 0.84,
+      "cer_percent": 0.58
+    },
+    {
+      "track": "Hausa (MMS-1B hau)",
+      "wer_percent": 16.06,
+      "cer_percent": 4.6
+    }
+  ],
+  "failure_taxonomy": {
+    "English (Whisper-large-v3)": {
+      "Both Tasks Accurate": 766,
+      "Visual / Cultural Knowledge Failure (Both)": 154,
+      "ASR Error Recovered by Visual Grounding": 52,
+      "Task 1 Outperformed Task 2": 12,
+      "ASR-Induced Failure (Task 1 Only)": 16
+    },
+    "Hausa (MMS-1B hau)": {
+      "ASR Error Recovered by Visual Grounding": 180,
+      "Visual / Cultural Knowledge Failure (Both)": 653,
+      "Task 1 Outperformed Task 2": 27,
+      "ASR-Induced Failure (Task 1 Only)": 101,
+      "Both Tasks Accurate": 39
+    }
+  }
+}

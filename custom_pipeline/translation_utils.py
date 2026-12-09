@@ -58,6 +58,8 @@ def translate_texts_in_batches(
                 forced_bos_token_id=forced_target_token_id,
                 max_new_tokens=max_new_tokens,
                 num_beams=4,
+                no_repeat_ngram_size=2,
+                repetition_penalty=1.2,
             )
 
         decoded_batch = translation_tokenizer.batch_decode(

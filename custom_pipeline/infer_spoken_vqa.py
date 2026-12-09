@@ -170,6 +170,7 @@ def parse_command_line_arguments() -> argparse.Namespace:
     argument_parser.add_argument("--media-root", default=os.path.expanduser("~/mmcqa"))
     argument_parser.add_argument("--model-id", default=DEFAULT_VISION_LANGUAGE_MODEL_ID)
     argument_parser.add_argument("--quantize-4bit", action="store_true")
+    argument_parser.add_argument("--lora-adapter", default=None)
     argument_parser.add_argument("--limit", type=int, default=None)
     argument_parser.add_argument("--output-path", default=None)
     return argument_parser.parse_args()
@@ -228,6 +229,7 @@ def main() -> None:
             prompt_key=(arguments.track, "direct"),
             model_id=arguments.model_id,
             use_4bit_quantization=arguments.quantize_4bit,
+            lora_adapter_directory=arguments.lora_adapter,
         )
         return
 

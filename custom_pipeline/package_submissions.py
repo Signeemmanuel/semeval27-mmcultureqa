@@ -18,18 +18,19 @@ def validate_and_package_submission(
     with zipfile.ZipFile(output_zip_path, "w", zipfile.ZIP_DEFLATED) as zip_archive_handle:
         zip_archive_handle.write(prediction_jsonl_path, arcname="prediction.jsonl")
 
-    # Validate the generated .zip directly with the official EvalAI format checker
-    validation_command = [
-        sys.executable,
-        "format_checker/check_format.py",
-        "--pred",
-        output_zip_path,
-        "--lang",
-        track_code,
-        "--ids",
-        ids_parquet_path,
-    ]
-    subprocess.run(validation_command, check=True)
+    subprocess.run(
+        [
+            sys.executable,
+            "format_checker/check_format.py",
+            "--pred",
+            output_zip_path,
+            "--lang",
+            track_code,
+            "--ids",
+            ids_parquet_path,
+        ],
+        check=True,
+    )
     print(f"[READY FOR EVALAI] {output_zip_path}")
 
 
@@ -43,7 +44,7 @@ if __name__ == "__main__":
             "outputs/submit_task2_qa_en_devtest.zip",
         ),
         (
-            "outputs/prediction_qa_nigeria_ha_devtest_pivot.jsonl",
+            "outputs/prediction_qa_nigeria_ha_devtest_qlora.jsonl",
             os.path.join(media_root_directory, "rows/qa_nigeria_devtest_ha.parquet"),
             "ha",
             "outputs/submit_task2_qa_ha_devtest.zip",
@@ -55,7 +56,7 @@ if __name__ == "__main__":
             "outputs/submit_task1_sqa_en_devtest.zip",
         ),
         (
-            "outputs/prediction_sqa_nigeria_ha_devtest_pivot.jsonl",
+            "outputs/prediction_sqa_nigeria_ha_devtest_qlora.jsonl",
             os.path.join(media_root_directory, "rows/sqa_nigeria_devtest_ha.parquet"),
             "ha",
             "outputs/submit_task1_sqa_ha_devtest.zip",

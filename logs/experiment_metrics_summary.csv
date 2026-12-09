@@ -1,0 +1,7 @@
+BERTScore-F1,BERTScore-P,BERTScore-R,BLEU,ROUGE-L,Coverage,experiment_name,task,track
+0.81982,0.841561,0.802523,21.6563,0.413026,1.0,task2_en_direct_dev,qa,en
+0.817706,0.83938,0.80051,21.2335,0.408422,1.0,task1_en_whisper_dev,sqa,en
+0.524817,0.507608,0.546866,2.7552,0.090243,1.0,task2_ha_direct_zeroshot_dev,qa,ha
+0.607051,0.586784,0.634286,7.0714,0.218782,1.0,task2_ha_nllb_pivot_dev,qa,ha
+0.674768,0.680811,0.670859,18.5887,0.293717,1.0,task2_ha_qlora_dev,qa,ha
+0.626624,0.632826,0.623107,13.2108,0.22855,1.0,task1_ha_mms_qlora_dev,sqa,ha
