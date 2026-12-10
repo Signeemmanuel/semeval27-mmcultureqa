@@ -88,16 +88,16 @@ def main() -> None:
             "en",
             os.path.join(media_root_directory, "rows/qa_mena_dev_en.parquet"),
             "logs/sqa_mena_en_dev_asr_transcripts.jsonl",
-            "outputs/prediction_qa_mena_en_dev_direct.jsonl",
-            "outputs/prediction_sqa_mena_en_dev_direct.jsonl",
+            "outputs/prediction_qa_mena_en_dev_qlora_full.jsonl",
+            "outputs/prediction_sqa_mena_en_dev_qlora_full.jsonl",
         ),
         (
             "Hausa (MMS-1B hau)",
             "ha",
             os.path.join(media_root_directory, "rows/qa_nigeria_dev_ha.parquet"),
             "logs/sqa_nigeria_ha_dev_asr_transcripts.jsonl",
-            "outputs/prediction_qa_nigeria_ha_dev_qlora.jsonl",
-            "outputs/prediction_sqa_nigeria_ha_dev_qlora.jsonl",
+            "outputs/prediction_qa_nigeria_ha_dev_qlora_full.jsonl",
+            "outputs/prediction_sqa_nigeria_ha_dev_qlora_full.jsonl",
         ),
     ]
 

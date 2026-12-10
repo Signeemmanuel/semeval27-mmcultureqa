@@ -24,7 +24,7 @@
     "language": "en",
     "n_items": 1000,
     "n_empty": 0,
-    "duration_s": 12.5,
+    "duration_s": 12.3,
     "f1_per_country": {
       "?": 0.8177
     }

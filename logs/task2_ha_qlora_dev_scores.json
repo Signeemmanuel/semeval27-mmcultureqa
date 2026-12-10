@@ -24,7 +24,7 @@
     "language": "ha",
     "n_items": 1000,
     "n_empty": 0,
-    "duration_s": 10.2,
+    "duration_s": 10.1,
     "f1_per_country": {
       "?": 0.6748
     }

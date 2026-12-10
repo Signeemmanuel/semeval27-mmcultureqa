@@ -13,18 +13,18 @@
   ],
   "failure_taxonomy": {
     "English (Whisper-large-v3)": {
-      "Both Tasks Accurate": 766,
-      "Visual / Cultural Knowledge Failure (Both)": 154,
-      "ASR Error Recovered by Visual Grounding": 52,
-      "Task 1 Outperformed Task 2": 12,
-      "ASR-Induced Failure (Task 1 Only)": 16
+      "Task 1 Outperformed Task 2": 4,
+      "Both Tasks Accurate": 889,
+      "ASR Error Recovered by Visual Grounding": 63,
+      "Visual / Cultural Knowledge Failure (Both)": 40,
+      "ASR-Induced Failure (Task 1 Only)": 4
     },
     "Hausa (MMS-1B hau)": {
-      "ASR Error Recovered by Visual Grounding": 180,
-      "Visual / Cultural Knowledge Failure (Both)": 653,
-      "Task 1 Outperformed Task 2": 27,
-      "ASR-Induced Failure (Task 1 Only)": 101,
-      "Both Tasks Accurate": 39
+      "ASR Error Recovered by Visual Grounding": 340,
+      "Visual / Cultural Knowledge Failure (Both)": 454,
+      "ASR-Induced Failure (Task 1 Only)": 94,
+      "Both Tasks Accurate": 81,
+      "Task 1 Outperformed Task 2": 31
     }
   }
 }

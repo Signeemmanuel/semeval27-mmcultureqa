@@ -84,12 +84,12 @@ def generate_pdf_figures(metrics_records: list[dict], media_root_directory: str)
     metrics_dataframe.to_csv("logs/experiment_metrics_summary.csv", index=False)
 
     # Figure 1: Overall BERTScore-F1 Comparison Across All Experiments
-    plt.figure(figsize=(10, 5))
+    plt.figure(figsize=(11, 5.5))
     bar_colors = ["#1f77b4" if track == "en" else "#2ca02c" for track in metrics_dataframe["track"]]
     bars = plt.bar(metrics_dataframe["experiment_name"], metrics_dataframe["BERTScore-F1"], color=bar_colors)
-    plt.xticks(rotation=25, ha="right", fontsize=9)
+    plt.xticks(rotation=30, ha="right", fontsize=8.5)
     plt.ylabel("Official BERTScore-F1 (mmBERT-base, Layer 17)")
-    plt.title("MMCultureQA Dev Performance Across Tasks, Languages, and Strategies")
+    plt.title("MMCultureQA Dev Performance Across Tasks, Languages, and Fine-Tuning Regimes")
     plt.ylim(0.0, 1.0)
     plt.grid(axis="y", linestyle="--", alpha=0.4)
     for bar_patch in bars:
@@ -99,7 +99,7 @@ def generate_pdf_figures(metrics_records: list[dict], media_root_directory: str)
             height_value + 0.015,
             f"{height_value:.4f}",
             ha="center",
-            fontsize=8,
+            fontsize=7.5,
         )
     figure_1_path = "figures/mmcultureqa_experiment_comparison_bertscore_f1_en_ha.pdf"
     plt.savefig(figure_1_path, format="pdf", bbox_inches="tight")
@@ -107,13 +107,13 @@ def generate_pdf_figures(metrics_records: list[dict], media_root_directory: str)
     print(f"Saved vector PDF figure -> {figure_1_path}")
 
     # Figure 2: Precision vs Recall vs F1 Breakdown
-    plt.figure(figsize=(10, 5))
+    plt.figure(figsize=(11, 5.5))
     x_positions = list(range(len(metrics_dataframe)))
     bar_width = 0.26
     plt.bar([x - bar_width for x in x_positions], metrics_dataframe["BERTScore-P"], width=bar_width, label="BERTScore-P")
     plt.bar(x_positions, metrics_dataframe["BERTScore-R"], width=bar_width, label="BERTScore-R")
     plt.bar([x + bar_width for x in x_positions], metrics_dataframe["BERTScore-F1"], width=bar_width, label="BERTScore-F1")
-    plt.xticks(x_positions, metrics_dataframe["experiment_name"], rotation=25, ha="right", fontsize=9)
+    plt.xticks(x_positions, metrics_dataframe["experiment_name"], rotation=30, ha="right", fontsize=8.5)
     plt.ylabel("Score")
     plt.title("BERTScore Precision, Recall, and F1 Breakdown (Dev Split)")
     plt.ylim(0.0, 1.0)
@@ -124,14 +124,14 @@ def generate_pdf_figures(metrics_records: list[dict], media_root_directory: str)
     plt.close()
     print(f"Saved vector PDF figure -> {figure_2_path}")
 
-    # Figure 3: Answer Word-Length Distribution (Gold vs Predicted)
+    # Figure 3: Answer Word-Length Distribution (Gold vs Best Predicted)
     length_comparison_pairs = [
-        ("English Task 2", os.path.join(media_root_directory, "rows/qa_mena_dev_en.parquet"), "outputs/prediction_qa_mena_en_dev_direct.jsonl"),
-        ("Hausa Task 2 (QLoRA)", os.path.join(media_root_directory, "rows/qa_nigeria_dev_ha.parquet"), "outputs/prediction_qa_nigeria_ha_dev_qlora.jsonl"),
+        ("English Task 2 (Full QLoRA)", os.path.join(media_root_directory, "rows/qa_mena_dev_en.parquet"), "outputs/prediction_qa_mena_en_dev_qlora_full.jsonl"),
+        ("Hausa Task 2 (Full QLoRA)", os.path.join(media_root_directory, "rows/qa_nigeria_dev_ha.parquet"), "outputs/prediction_qa_nigeria_ha_dev_qlora_full.jsonl"),
     ]
     valid_pairs = [pair for pair in length_comparison_pairs if os.path.exists(pair[1]) and os.path.exists(pair[2])]
     if valid_pairs:
-        figure, axes = plt.subplots(1, len(valid_pairs), figsize=(6 * len(valid_pairs), 4.5))
+        _, axes = plt.subplots(1, len(valid_pairs), figsize=(6 * len(valid_pairs), 4.5))
         if len(valid_pairs) == 1:
             axes = [axes]
         for axis, (panel_title, gold_parquet_path, pred_jsonl_path) in zip(axes, valid_pairs):
@@ -215,10 +215,14 @@ if __name__ == "__main__":
     experiments_to_evaluate = [
         ("task2_en_direct_dev", "qa", "en", "dev", "outputs/prediction_qa_mena_en_dev_direct.jsonl"),
         ("task1_en_whisper_dev", "sqa", "en", "dev", "outputs/prediction_sqa_mena_en_dev_direct.jsonl"),
+        ("task2_en_qlora_full_dev", "qa", "en", "dev", "outputs/prediction_qa_mena_en_dev_qlora_full.jsonl"),
+        ("task1_en_whisper_qlora_full_dev", "sqa", "en", "dev", "outputs/prediction_sqa_mena_en_dev_qlora_full.jsonl"),
         ("task2_ha_direct_zeroshot_dev", "qa", "ha", "dev", "outputs/prediction_qa_nigeria_ha_dev_direct.jsonl"),
         ("task2_ha_nllb_pivot_dev", "qa", "ha", "dev", "outputs/prediction_qa_nigeria_ha_dev_pivot.jsonl"),
-        ("task2_ha_qlora_dev", "qa", "ha", "dev", "outputs/prediction_qa_nigeria_ha_dev_qlora.jsonl"),
-        ("task1_ha_mms_qlora_dev", "sqa", "ha", "dev", "outputs/prediction_sqa_nigeria_ha_dev_qlora.jsonl"),
+        ("task2_ha_qlora_4k_dev", "qa", "ha", "dev", "outputs/prediction_qa_nigeria_ha_dev_qlora.jsonl"),
+        ("task1_ha_mms_qlora_4k_dev", "sqa", "ha", "dev", "outputs/prediction_sqa_nigeria_ha_dev_qlora.jsonl"),
+        ("task2_ha_qlora_full_dev", "qa", "ha", "dev", "outputs/prediction_qa_nigeria_ha_dev_qlora_full.jsonl"),
+        ("task1_ha_mms_qlora_full_dev", "sqa", "ha", "dev", "outputs/prediction_sqa_nigeria_ha_dev_qlora_full.jsonl"),
     ]
 
     collected_metrics = []
@@ -233,13 +237,13 @@ if __name__ == "__main__":
     generate_pdf_figures(collected_metrics, media_root)
     export_error_analysis_worksheet(
         media_root,
-        "outputs/prediction_qa_mena_en_dev_direct.jsonl",
-        "outputs/prediction_sqa_mena_en_dev_direct.jsonl",
+        "outputs/prediction_qa_mena_en_dev_qlora_full.jsonl",
+        "outputs/prediction_sqa_mena_en_dev_qlora_full.jsonl",
         "en",
     )
     export_error_analysis_worksheet(
         media_root,
-        "outputs/prediction_qa_nigeria_ha_dev_qlora.jsonl",
-        "outputs/prediction_sqa_nigeria_ha_dev_qlora.jsonl",
+        "outputs/prediction_qa_nigeria_ha_dev_qlora_full.jsonl",
+        "outputs/prediction_sqa_nigeria_ha_dev_qlora_full.jsonl",
         "ha",
     )
